@@ -6,27 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('placement_job_id')->constrained('placement_jobs')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('status')->default('pending');
+            $table->foreignId('opportunity_id')->constrained('opportunities')->cascadeOnDelete();
+            $table->foreignId('candidate_id')->constrained('candidate_profiles')->cascadeOnDelete();
+            $table->string('status')->default('submitted');
             $table->string('resume_url')->nullable();
             $table->text('cover_note')->nullable();
+            $table->timestamp('applied_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['placement_job_id', 'user_id']);
+            $table->unique(['opportunity_id', 'candidate_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('applications');
