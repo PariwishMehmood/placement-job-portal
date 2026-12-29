@@ -1,0 +1,121 @@
+﻿{
+"info": {
+"name": "OCMS API v1 (Placement.pk)",
+"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+},
+"variable": [
+{ "key": "base_url", "value": "http://127.0.0.1:8000/api/v1" },
+{ "key": "token", "value": "" }
+],
+"item": [
+{
+  "name": "Auth - Login (200 / 422)",
+  "request": {
+    "method": "POST",
+    "header": [{ "key": "Accept", "value": "application/json" }],
+    "url": "{{base_url}}/auth/login",
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"email\": \"candidate@example.com\",\n  \"password\": \"password\"\n}",
+      "options": { "raw": { "language": "json" } }
+    }
+  }
+},
+{
+  "name": "Auth - Logout (200 / 401)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/auth/logout"
+  }
+},
+{
+  "name": "Opportunities - Index (200)",
+  "request": {
+    "method": "GET",
+    "header": [{ "key": "Accept", "value": "application/json" }],
+    "url": "{{base_url}}/opportunities"
+  }
+},
+{
+  "name": "Opportunities - Store (201 / 401 / 403 / 422)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/opportunities"
+  }
+},
+{
+  "name": "Opportunities - Update (200 / 403 / 404 / 422)",
+  "request": {
+    "method": "PUT",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/opportunities/1"
+  }
+},
+{
+  "name": "Opportunities - Delete (200 / 403 / 404)",
+  "request": {
+    "method": "DELETE",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/opportunities/1"
+  }
+},
+{
+  "name": "Candidate Profile - Show (200 / 401 / 403)",
+  "request": {
+    "method": "GET",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/candidate/profile"
+  }
+},
+{
+  "name": "Candidate Profile - Update (200 / 401 / 403 / 422)",
+  "request": {
+    "method": "PUT",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/candidate/profile"
+  }
+},
+{
+  "name": "Applications - Apply (201 / 401 / 403 / 404 / 409 / 422)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/opportunities/1/apply"
+  }
+},
+{
+  "name": "Applications - Index (200 / 401 / 403)",
+  "request": {
+    "method": "GET",
+    "header": [
+      { "key": "Accept", "value": "application/json" },
+      { "key": "Authorization", "value": "Bearer {{token}}" }
+    ],
+    "url": "{{base_url}}/applications"
+  }
+}
+]
+}
