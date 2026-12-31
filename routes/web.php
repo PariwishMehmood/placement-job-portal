@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\OpportunityController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +19,17 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/opportunities', [OpportunityController::class, 'index'])
+        ->name('opportunities.index');
+
+    Route::get('/opportunities/{opportunity}', [OpportunityController::class, 'show'])
+        ->name('opportunities.show');
+
+    Route::post('/opportunities/{opportunity}/apply', [ApplicationController::class, 'store'])
+        ->name('opportunities.apply');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
